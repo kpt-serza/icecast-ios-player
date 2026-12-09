@@ -1,0 +1,15 @@
+*.ipa
+*.key
+*.mobileprovision
+*.p12
+*.p8
+*.pem
+*.xcuserstate
+.DS_Store
+.env
+.env.*
+DerivedData/
+Thumbs.db
+build/
+dist/
+xcuserdata/

@@ -1,0 +1,39 @@
+name: Build iPhone IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build unsigned iPhone IPA
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p dist
+          bash scripts/build-ipa.sh 2>&1 | tee dist/build.log
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: IcecastRadio-IPA
+          path: dist/IcecastRadio.ipa
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: IcecastRadio-build-log
+          path: dist/build.log
+          if-no-files-found: ignore
+          retention-days: 7
