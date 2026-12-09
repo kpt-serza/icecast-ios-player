@@ -39,3 +39,7 @@ This is a portfolio snapshot. A full Xcode build and real-device playback should
 ## Local checks
 
 Run `bash tests/check-config.sh` with Swift installed to test the configuration validator. On macOS, use the Xcode build or the CI workflow to verify the complete application. The local validator test and Swift syntax parse are not a substitute for compiling against the iOS SDK or testing playback.
+
+## Development Note
+
+This project was built using an AI-assisted workflow (vibe coded), focusing on rapid prototyping and iterative prompting to achieve the desired functionality.
